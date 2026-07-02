@@ -450,7 +450,7 @@
   .wb-rail-hint{font-size:11px;color:var(--faint);line-height:1.45;margin:4px 2px 0;text-align:center;}
   .wb-rail-hint b{color:var(--muted);font-weight:600;}
   #wbTonPill{cursor:default;} #wbTonPill:hover .v{text-decoration:none;}
-  @media(max-width:900px){ #workbench{grid-template-columns:1fr;} .wb-main-col{grid-row:auto;} .wb-rail{grid-column:1;grid-row:auto;width:100%;} #workbench > .wb-inst{grid-column:1;} .wb-rail #wbCofSlot svg{max-width:260px;} }
+  @media(max-width:900px){ #workbench{grid-template-columns:1fr;} .wb-main-col{grid-row:auto;} .wb-rail{grid-column:1;grid-row:auto;width:100%;order:1;} #workbench > .wb-inst{grid-column:1;} .wb-rail #wbCofSlot svg{max-width:260px;} }
   /* ---- resultado enriquecido "el porqué" (Fase 5) ---- */
   .wb-why{grid-column:1 / -1;background:var(--panel-a);border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin-bottom:11px;}
   .wb-why .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
@@ -505,11 +505,6 @@
   .wb-cols-4{grid-template-columns:repeat(4,1fr);} .wb-cols-5{grid-template-columns:repeat(5,1fr);}
   .wb-cols-6{grid-template-columns:repeat(6,1fr);} .wb-cols-7{grid-template-columns:repeat(7,1fr);}
   .wb-grid[class*="wb-cols-"]{gap:0;background:var(--panel-a);border:1px solid var(--line);border-radius:11px;overflow:hidden;}
-  /* drawer de práctica: las tarjetas reubicadas deben caber sin recortarse */
-  #wbDrawer{width:360px;}
-  #wbDrawerBody .card{width:100%;margin:0 0 12px;padding:14px 13px;animation:none;}
-  #wbDrawerBody .card h2{flex-wrap:wrap;gap:6px;}
-  #wbDrawerBody .tuner-strings{gap:4px;} #wbDrawerBody .tuner-strings .ts{min-width:32px;padding:5px 5px;}
   .wb-b{text-align:center;font-family:system-ui,sans-serif;font-weight:500;font-size:13px;color:var(--ink);background:linear-gradient(180deg,var(--chip-a),var(--chip-b));border:1px solid var(--line);border-radius:9px;padding:10px 6px;cursor:pointer;transition:.1s;}
   .wb-b:hover{filter:brightness(.97);}
   .wb-grid[class*="wb-cols-"] .wb-b{border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;}
@@ -546,18 +541,46 @@
     #workbench.focus-fret .wb-inst.wb-piano{display:none;}
     .wb-cols-4{grid-template-columns:repeat(2,1fr);}   /* grillas de tipo más anchas en mobile */
   }
+  /* ===== Taller: ejercicios + acompañamiento (al pie) ===== */
+  .wb-taller{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-2);}
+  .wb-acomp{margin-top:14px;}
+  .wb-acomp-cap{margin-bottom:2px;}
+  .wb-acomp .split,.wb-acomp .botrow{margin-top:10px!important;}
+  .wb-acomp .card{animation:none;}
+  /* ejercicio */
+  .ex-intro{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+  .ex-intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;}
+  .ex-btn{font-family:system-ui,sans-serif;font-weight:600;font-size:14px;color:var(--sel-tx);cursor:pointer;
+    background:linear-gradient(180deg,var(--sel-a),var(--sel-b));border:1px solid var(--sel-bd);border-radius:10px;padding:10px 18px;transition:.12s;}
+  .ex-btn:hover{filter:brightness(1.08);}
+  .ex-btn.ghost{background:var(--inset);color:var(--muted);border:1px solid var(--line);}
+  .ex-btn.ghost:hover{color:var(--accent-ink);border-color:var(--amber-deep);}
+  .ex-soon{color:var(--faint);font-size:13px;line-height:1.5;}
+  .ex-prompt{font-size:15px;color:var(--ink);line-height:1.5;margin:2px 0 4px;}
+  .ex-prompt b{color:var(--accent-ink);font-weight:700;}
+  .ex-prompt .ex-iv{font-family:"Space Mono",monospace;background:var(--inset);border:1px solid var(--line);border-radius:7px;padding:2px 8px;color:var(--ink);white-space:nowrap;}
+  .ex-hintline{font-size:12.5px;color:var(--faint);margin:2px 0 10px;}
+  .ex-hintline b{color:var(--muted);}
+  .ex-fb{margin:6px 0 4px;font-size:14px;line-height:1.55;padding:11px 13px;border-radius:10px;}
+  .ex-fb.ok{background:rgba(46,160,90,.14);border:1px solid rgba(46,160,90,.5);color:var(--ink);}
+  .ex-fb.no{background:rgba(210,80,60,.13);border:1px solid rgba(210,80,60,.5);color:var(--ink);}
+  .ex-fb b{color:var(--accent-ink);}
+  .ex-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+  .ex-score{margin-left:auto;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.5px;color:var(--faint);}
+  .ex-score b{color:var(--accent-ink);}
+  .ex-why{margin-top:12px;}
+  /* durante el desafío: ocultar la etiqueta de intervalo de las notas no-raíz (no regalar la respuesta); dejar el nombre de nota para ubicarse */
+  #workbench.ex-quiz .dot.ghost .d-iv,#workbench.ex-quiz .dot.dim .d-iv{visibility:hidden;}
+  #workbench.ex-quiz .key:not(.on) .ivl{visibility:hidden;}
+  /* durante el desafío: bloquear controles del centro y la raíz (no cambiar el ejercicio por accidente) */
+  #workbench.ex-quiz #wbControls,#workbench.ex-quiz #wbRoot{opacity:.4;pointer-events:none;}
+  @media(max-width:640px){ .ex-prompt{font-size:14px;} }
 </style>
 </head>
 <body>
 <div id="workbench">
   <div class="wb-main-col">
   <div class="wb-bar">
-    <div class="wb-menu-wrap">
-      <button class="wb-menu-btn" id="wbMenuBtn" aria-label="Menú"><span></span><span></span><span></span></button>
-      <div class="wb-fabs" id="wbFabs">
-        <button class="wb-fab" id="wbPracFab"><span class="ic">🛠</span> Práctica</button>
-      </div>
-    </div>
     <div class="wb-modes" id="wbModes">
       <button data-m="nota" title="Una nota y sus enarmónicos">Nota</button>
       <button data-m="intervalo" title="Distancia entre dos notas — calidad y grado (4A vs 5d)">Intervalo</button>
@@ -605,12 +628,18 @@
   <section class="wb-why" id="wbWhy" style="display:none"></section>
   <div class="wb-inst wb-piano"><div class="wb-cap">Piano · dos manos</div><div id="wbPianoSlot"></div></div>
   <div class="wb-inst wb-fret"><div class="wb-cap">Mástil · guitarra</div><div id="wbFretSlot"></div></div>
+
+  <!-- ===== Taller: ejercicios del modo activo + acompañamiento ===== -->
+  <section class="wb-taller" id="wbTaller">
+    <div class="wb-inst wb-ejer">
+      <div class="wb-cap">Ejercicios · <span id="wbExMode">Intervalo</span></div>
+      <div id="wbExHost"></div>
+    </div>
+    <div class="wb-acomp" id="wbAcompHost">
+      <div class="wb-cap wb-acomp-cap">Acompañamiento</div>
+    </div>
+  </section>
 </div>
-<div class="backdrop" id="wbBackdrop"></div>
-<aside class="drawer" id="wbDrawer">
-  <div class="drawer-head"><span class="cap" style="width:auto">Práctica</span><button class="drawer-x" id="wbDrawerX">✕</button></div>
-  <div id="wbDrawerBody"></div>
-</aside>
 <div class="app" id="legacyApp" style="display:none">
 
   <!-- fuente oculta para el workbench: pentagrama -->
@@ -966,7 +995,7 @@ function makeKey(absPc,octave,black,activeSet,voicing,bassMidi){
   else if(state.showInactive){ el.style.boxShadow="inset 0 0 0 2px "+colorFor(pcRel)+"55"; }
   const lbl = voicing ? lit : (WB_GHOST ? (lit||WB_GHOST.has(pcRel)) : true);   // esqueleto: etiqueto sólo penta + relleno
   el.innerHTML=`<span class="ivl">${lbl?IVL[pcRel]:""}</span><span class="nm">${lbl?noteLabel(absPc):""}<i class="oc">${lbl?octave:""}</i></span>`;
-  el.onclick=()=>{ playMidi(keyMidi, 0, 0.9); };   // sólo suena (la identificación por clic se quitó, se repensará)
+  el.onclick=()=>{ playMidi(keyMidi, 0, 0.9); if(EX.active&&!EX.answered) exPick(absPc); };   // suena; en ejercicio, registra respuesta
   return el;
 }
 
@@ -994,7 +1023,7 @@ function makeDot(cs){
   if(cs.inGrip&&cs.inGrip.bass) dot.classList.add("bass");
   else if(!cs.inGrip && WB_BASS!=null && cs.on && cs.pcRel===WB_BASS) dot.classList.add("bass");   // nota del bajo (inversión)
   if(cs.inGrip&&cs.inGrip.croot) dot.classList.add("croot");
-  dot.onclick=(e)=>{ e.stopPropagation(); playMidi(cs.midi); };
+  dot.onclick=(e)=>{ e.stopPropagation(); playMidi(cs.midi); if(EX.active&&!EX.answered) exPick(cs.pc); };
   return dot;
 }
 function pickText(hex){
@@ -1538,6 +1567,9 @@ function fnTip(f){
   return "Grado "+num+(flat?" ♭ (prestado)":"")+" — acorde "+qual;
 }
 const wb={mode:"acorde",letter:0,acc:0,chord:"maj",scale:"major",iv:{sh:"P5",size:5,semi:7},fn:"I",inv:0,keyMode:"major",seventh:false,skel:false};
+/* --- ejercicios (construir · los 5 modos) --- */
+const EX={active:false,answered:false,revealed:false,attempts:0,correct:0,total:0,streak:0,wrongPc:null,
+  anchor:false,answerRoot:0,given:new Set(),find:new Set(),found:new Set()};
 /* --- motor de análisis funcional --- */
 const AQ={maj:{t:[0,4,7],s:[0,4,7,11]},dom:{t:[0,4,7],s:[0,4,7,10]},min:{t:[0,3,7],s:[0,3,7,10]},dim:{t:[0,3,6],s:[0,3,6,9]},hd:{t:[0,3,6],s:[0,3,6,10]},aug:{t:[0,4,8],s:[0,4,8,11]}};
 const FN_SHARED={"V/ii":{lo:5,so:9,q:"dom"},"V/iii":{lo:6,so:11,q:"dom"},"V/IV":{lo:0,so:0,q:"dom"},"V/iv":{lo:0,so:0,q:"dom"},"V/V":{lo:1,so:2,q:"dom"},"V/vi":{lo:2,so:4,q:"dom"},"V/VI":{lo:2,so:3,q:"dom"},
@@ -1668,6 +1700,7 @@ const WHY_CTX={   // acordes sin función diatónica mayor simple: nota honesta 
 const WHY_DEGW={"R":"raíz","b3":"tercera menor","3":"tercera mayor","b5":"quinta dism.","5":"quinta justa","#5":"quinta aum.","6":"sexta mayor","2":"segunda","4":"cuarta justa","b7":"séptima menor","7":"séptima mayor","°7":"séptima dism."};
 function wbRenderWhy(){
   const host=$("wbWhy"); if(!host) return;
+  if(EX.active && !EX.answered){ host.style.display="none"; host.innerHTML=""; return; }   // en ejercicio sin responder: no spoilear
   if(wb.mode==="acorde") return wbRenderWhyChord(host);
   if(wb.mode==="escala") return wbRenderWhyScale(host);
   if(wb.mode==="intervalo") return wbRenderWhyInterval(host);
@@ -1881,6 +1914,8 @@ function wbApply(){
     WB_FORCE={}; _ac.tones.forEach(t=>WB_FORCE[t.pc]={letter:t.letter,acc:t.acc}); }
   WB_SIG = (wb.mode==="escala") ? null : (wb.mode==="analisis") ? wbAnalysisSig() : 0;   // armadura: escala=auto, análisis=tonalidad, resto=sin armadura
   state.root=root; state.active=new Set(active); state.mode=eng;
+  if(EX.active && !EX.answered){                 // en desafío: mostrar sólo lo dado (raíz ancla) + lo ya hallado
+    const shown=[...EX.given,...EX.found]; state.active=new Set(shown.map(pc=>((pc-root)%12+12)%12)); }
   if(wb.mode==="acorde"){ WB_FORCE={};   // grafía anclada a la raíz elegida (corrige E♭→D#, A♭→G#, etc.)
     active.forEach(iv=>{ const deg=staffDeg(iv), letter=LETTERS[((wb.letter+deg)%7+7)%7], pc=(rootPc+iv)%12;
       let acc=((pc-NAT_PC[letter])%12+12)%12; if(acc>6)acc-=12; WB_FORCE[pc]={letter,acc}; }); }
@@ -1895,6 +1930,7 @@ function wbApply(){
   if(wb.mode==="analisis"){ const ei=_ac.special?(_ac.defInv||0):wb.inv; if(ei>0) invVoicing(active,ei,60+root).forEach(m=>heldNotes.add(m)); }
   // bajo: pcRel de la nota más grave del voicing (solo cuando hay inversión); marca piano y mástil
   WB_BASS = heldNotes.size ? (((Math.min(...heldNotes)%12) - root%12 + 12) % 12) : null;
+  $("workbench").classList.toggle("ex-quiz", EX.active && !EX.answered);   // en desafío: oculta etiquetas de intervalo (ver CSS)
   renderAll();                         // motor real: piano/mástil/pentagrama con grafía correcta
   const big=$("wbResBig"), sub=$("wbResSub");
   if(wb.mode==="nota"){ const enh=wbEnharm(wb.letter,wb.acc); big.textContent=fmtSp(spellNote(wb.letter,wb.acc)); sub.textContent= enh.length? "enarmónicos: "+enh.join(", ") : "sin enarmónicos cercanos"; }
@@ -1906,6 +1942,7 @@ function wbApply(){
   else if(wb.mode==="analisis"){ big.textContent=wb.fn+(_ac.special?"":(_ac.figure||""));
     const kn=fmtSp(spellNote(wb.letter,wb.acc))+" "+(wb.keyMode==="minor"?"menor":"mayor");
     sub.textContent=kn+": "+_ac.tones.map(t=>fmtSp(t)).join(" "); }
+  if(EX.active && !EX.answered){ big.textContent="?"; sub.textContent="ejercicio · marcá la(s) nota(s) en el mástil o el piano"; }   // no revelar el nombre durante el desafío
   const rcap=$("wbResCap"); if(rcap) rcap.textContent={nota:"Nota",intervalo:"Notas del intervalo",escala:"Notas de la escala",acorde:"Notas del acorde",analisis:"Notas del acorde"}[wb.mode]||"Notas";
   $("wbKey").textContent = fmtSp(spellNote(wb.letter,wb.acc))+" "+(wb.keyMode==="minor"?"menor":"mayor");
   wbRenderControls(); wbRenderRoot(); wbRenderCircle(); wbRenderWhy();
@@ -1994,8 +2031,108 @@ function wbRenderControls(){
   c.querySelectorAll(".wb-dia .dc").forEach(b=>b.onclick=()=>{ wb.mode="acorde"; wbSetRootByPc(+b.dataset.droot); wb.chord=b.dataset.dq; wb.inv=0;
     $("wbModes").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.m==="acorde")); wbApply(); });
 }
+/* ===================== ejercicios · Taller (construir · los 5 modos) ===================== */
+const EX_ROOTS=[0,1,2,3,4,5,6];                       // letras naturales C D E F G A B (índices en LETTERS)
+const EX_IVSET=new Set(["m2","M2","m3","M3","P4","P5","m6","M6","m7","M7"]);   // amigables (sin 8ª: raíz y destino misma clase de altura)
+const EX_IVPOOL=WB_IVGRID.filter(([sh,,semi])=>semi>=0 && EX_IVSET.has(sh));
+const EX_NOTE_POOL=[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[2,-1],[6,-1],[5,-1],[3,1],[0,1]];   // naturales + Eb Bb Ab F# C#
+const EX_SCALES=["major","natmin","dorian","mixo"];
+const EX_CHORDS=["maj","min","dim","dom7","maj7","m7"];
+const EX_FN_MAJ=["I","ii","iii","IV","V","vi","vii°"];
+const EX_FN_MIN=["i","ii°","III","iv","V","VI"];
+const EX_MODE_LBL={nota:"Nota",intervalo:"Intervalo",escala:"Escala",acorde:"Acorde",analisis:"Análisis"};
+const _exRand=a=>a[Math.floor(Math.random()*a.length)];
+function exSupported(){ return ["nota","intervalo","escala","acorde","analisis"].includes(wb.mode); }
+function exAnswerFor(){                                // clases de altura (0-11) que forman la respuesta completa
+  const rootPc=wbRootPc();
+  if(wb.mode==="nota") return {root:rootPc, pcs:new Set([rootPc])};
+  if(wb.mode==="intervalo") return {root:rootPc, pcs:new Set([rootPc,(rootPc+wb.iv.semi)%12])};
+  if(wb.mode==="escala") return {root:rootPc, pcs:new Set(WB_SC[wb.scale].map(iv=>(rootPc+iv)%12))};
+  if(wb.mode==="acorde") return {root:rootPc, pcs:new Set(WB_CH[wb.chord].map(iv=>(rootPc+iv)%12))};
+  const ac=wbAnalysisChord(); return {root:ac.rootPc, pcs:new Set(ac.tones.map(t=>t.pc))};   // analisis
+}
+function exSetupChallenge(){                           // fija un desafío al azar dentro del modo actual
+  const li=_exRand(EX_ROOTS);
+  if(wb.mode==="nota"){ const s=_exRand(EX_NOTE_POOL); wb.letter=s[0]; wb.acc=s[1]; EX.anchor=false; }
+  else if(wb.mode==="intervalo"){ const iv=_exRand(EX_IVPOOL); wb.letter=li; wb.acc=0; wb.iv={sh:iv[0],size:iv[1],semi:iv[2]}; EX.anchor=true; }
+  else if(wb.mode==="escala"){ wb.letter=li; wb.acc=0; wb.scale=_exRand(EX_SCALES); EX.anchor=true; }
+  else if(wb.mode==="acorde"){ wb.letter=li; wb.acc=0; wb.chord=_exRand(EX_CHORDS); wb.inv=0; EX.anchor=true; }
+  else if(wb.mode==="analisis"){ wb.letter=li; wb.acc=0; wb.keyMode=Math.random()<0.5?"major":"minor"; wb.seventh=false; wb.inv=0; wb.fn=_exRand(wb.keyMode==="minor"?EX_FN_MIN:EX_FN_MAJ); EX.anchor=false; }
+}
+function exStart(){
+  if(!exSupported()) return;
+  exSetupChallenge();
+  const ans=exAnswerFor();
+  EX.answerRoot=ans.root;
+  EX.given = EX.anchor ? new Set([ans.root]) : new Set();
+  EX.find  = new Set([...ans.pcs].filter(p=>!EX.given.has(p)));
+  EX.found = new Set();
+  EX.active=true; EX.answered=false; EX.revealed=false; EX.attempts=0; EX.wrongPc=null; EX.total++;
+  $("wbModes").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.m===wb.mode));
+  wbApply(); exRender();
+}
+function exQuit(){ EX.active=false; EX.answered=false; EX.revealed=false; EX.attempts=0; EX.wrongPc=null; EX.found=new Set(); wbApply(); exRender(); }
+function exPick(absPc){
+  if(!EX.active||EX.answered) return;
+  const pc=((absPc%12)+12)%12;
+  if(EX.given.has(pc)||EX.found.has(pc)) return;      // raíz de referencia o nota ya hallada: ignorar
+  if(EX.find.has(pc)){
+    EX.found.add(pc);
+    if(EX.found.size===EX.find.size){ EX.answered=true; if(EX.attempts===0){ EX.correct++; EX.streak++; } else EX.streak=0; wbApply(); wbPlay(true); exRender(); }
+    else { EX.wrongPc=null; wbApply(); exRender(); }   // acierto parcial: se enciende y seguimos sumando
+  } else { EX.attempts++; EX.streak=0; EX.wrongPc=pc; exRender(); }
+}
+function exWhyInto(host){
+  if(wb.mode==="acorde") wbRenderWhyChord(host);
+  else if(wb.mode==="escala") wbRenderWhyScale(host);
+  else if(wb.mode==="intervalo") wbRenderWhyInterval(host);
+  else if(wb.mode==="nota") wbRenderWhyNote(host);
+  else if(wb.mode==="analisis") wbRenderWhyAnalysis(host);
+}
+function exPromptHTML(){
+  const rootN=fmtSp(spellNote(wb.letter,wb.acc));
+  if(wb.mode==="nota") return 'Marcá la nota <span class="ex-iv">'+rootN+'</span> en el mástil o el piano.';
+  if(wb.mode==="intervalo") return 'Desde <b>'+rootN+'</b>, construí una <span class="ex-iv">'+(WB_IVES[wb.iv.sh]||wb.iv.sh)+' · '+wb.iv.sh+'</span>';
+  if(wb.mode==="escala") return 'Armá la escala <span class="ex-iv">'+rootN+' '+WB_SCL[wb.scale]+'</span> — marcá todas sus notas.';
+  if(wb.mode==="acorde") return 'Armá el acorde <span class="ex-iv">'+rootN+' '+WB_CHL[wb.chord]+'</span> — marcá sus notas.';
+  return 'En <b>'+rootN+' '+(wb.keyMode==="minor"?"menor":"mayor")+'</b>, armá el acorde <span class="ex-iv">'+wb.fn+'</span> — marcá sus notas.';   // analisis
+}
+function exAnswerNotes(){                               // notas reveladas, bien deletreadas
+  return [...state.active].sort((a,b)=>a-b).map(rel=>{ const pc=((state.root+rel)%12+12)%12; return (WB_FORCE&&WB_FORCE[pc])?fmtSp(WB_FORCE[pc]):noteLabel(pc); });
+}
+function exRender(){
+  const host=$("wbExHost"); if(!host) return;
+  const ml=$("wbExMode"); if(ml) ml.textContent=EX_MODE_LBL[wb.mode]||"";
+  const score='<span class="ex-score">✔ <b>'+EX.correct+'</b> / '+EX.total+(EX.streak>1?' · racha '+EX.streak:'')+'</span>';
+  if(!EX.active){
+    host.innerHTML='<div class="ex-intro"><p>Te propongo un desafío del modo actual; <b>construís</b> la respuesta marcando la(s) nota(s) en el mástil o el piano de arriba. Yo corrijo y te explico el porqué.</p>'
+      +'<div class="ex-actions"><button class="ex-btn" id="exStartBtn">Empezar ejercicio</button>'+(EX.total?score:'')+'</div></div>';
+    $("exStartBtn").onclick=exStart; return;
+  }
+  let h='<div class="ex-prompt">'+exPromptHTML()+'</div>';
+  const multi=EX.find.size>1;
+  if(!EX.answered){
+    let hint = EX.anchor ? 'La raíz <b>'+fmtSp(spellNote(wb.letter,wb.acc))+'</b> ya está encendida como referencia. ' : '';
+    hint += multi ? 'Marcá cada nota en el mástil o el piano — llevás <b>'+EX.found.size+'</b> de <b>'+EX.find.size+'</b>.' : 'Marcá la nota en el mástil o el piano de arriba.';
+    h+='<div class="ex-hintline">'+hint+'</div>';
+    if(EX.wrongPc!=null) h+='<div class="ex-fb no">Esa es <b>'+noteName(EX.wrongPc)+'</b> — no entra en la respuesta. Probá otra.</div>';
+    h+='<div class="ex-actions"><button class="ex-btn ghost" id="exGiveUp">Ver respuesta</button><button class="ex-btn ghost" id="exQuitBtn">Salir</button>'+score+'</div>';
+  } else {
+    const notes=exAnswerNotes().join(' · ');
+    if(EX.revealed) h+='<div class="ex-fb no">La respuesta: <b>'+notes+'</b>. Se enciende en los tres — la próxima sale.</div>';
+    else h+='<div class="ex-fb ok"><b>✔ '+(EX.attempts===0?'¡Correcto!':'¡Ahí está!')+'</b> — <b>'+notes+'</b>. Mirá cómo se enciende en el mástil, el piano y el pentagrama.</div>';
+    h+='<div class="ex-why" id="exWhy"></div>';
+    h+='<div class="ex-actions"><button class="ex-btn" id="exNextBtn">Siguiente →</button><button class="ex-btn ghost" id="exQuitBtn">Salir</button>'+score+'</div>';
+  }
+  host.innerHTML=h;
+  if(EX.answered) exWhyInto($("exWhy"));
+  const g=$("exGiveUp"); if(g) g.onclick=()=>{ EX.answered=true; EX.revealed=true; EX.streak=0; wbApply(); wbPlay(true); exRender(); };
+  const n=$("exNextBtn"); if(n) n.onclick=exStart;
+  const q=$("exQuitBtn"); if(q) q.onclick=exQuit;
+}
 $("wbModes").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-  wb.mode=b.dataset.m; $("wbModes").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); wbApply(); });
+  wb.mode=b.dataset.m; EX.active=false; EX.answered=false; EX.revealed=false; EX.wrongPc=null; EX.found=new Set();
+  $("wbModes").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); wbApply(); exRender(); });
 $("wbPlay").onclick=()=>wbPlay(false); $("wbArp").onclick=()=>wbPlay(true);
 // panel lateral "Mapa de tonalidades" (Opción B): siempre visible (sin plegar/desplegar).
 // reubicar surfaces existentes dentro del workbench y arrancar
@@ -2005,24 +2142,15 @@ $("wbFretSlot").appendChild($("fbHost"));
 (function(){ const cc=document.querySelector(".caged-ctrl"); if(cc) $("wbFretSlot").parentElement.insertBefore(cc, $("wbFretSlot")); })();   // CAGED en la card del mástil
 // identificación por clic en el piano: eliminada (se repensará). El piano sólo suena.
 $("wbInputExit").onclick=wbApply;
-// re-home Práctica: mover metrónomo + progresión al drawer
-["metroBeats","progList"].forEach(id=>{ const el=document.getElementById(id); if(el){ const card=el.closest(".card"); if(card) $("wbDrawerBody").appendChild(card); } });
-function wbOpenPractica(){ $("wbDrawer").classList.add("open"); $("wbBackdrop").classList.add("open"); }
-function wbClosePractica(){ $("wbDrawer").classList.remove("open"); $("wbBackdrop").classList.remove("open"); }
-$("wbDrawerX").onclick=wbClosePractica; $("wbBackdrop").onclick=wbClosePractica; $("wbPracFab").onclick=wbOpenPractica;
-// menú hamburguesa: muestra/oculta los chips (Tema · Práctica)
-(function(){ const mb=$("wbMenuBtn"), fb=$("wbFabs"); if(!mb||!fb) return;
-  const close=()=>{ fb.classList.remove("open"); mb.classList.remove("open"); };
-  mb.onclick=(e)=>{ e.stopPropagation(); const o=fb.classList.toggle("open"); mb.classList.toggle("open",o); };
-  document.addEventListener("click",(e)=>{ if(!fb.contains(e.target)&&!mb.contains(e.target)) close(); });
-  fb.addEventListener("click",(e)=>{ if(e.target.closest("#wbPracFab")) close(); });   // Práctica abre cajón → cerrar menú
-})();
+// acompañamiento al pie: mover progresión + metrónomo a la sección Taller (antes iban a un cajón flotante)
+["progList","metroBeats"].forEach(id=>{ const el=document.getElementById(id); if(el){ const card=el.closest(".card"); if(card) $("wbAcompHost").appendChild(card); } });
 // foco de instrumento (en mobile prioriza uno)
 $("wbFocus").querySelectorAll("button").forEach(b=>b.onclick=()=>{ const fi=b.dataset.fi;
   $("wbFocus").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
   const wbn=$("workbench"); wbn.classList.remove("focus-piano","focus-fret"); if(fi!=="both") wbn.classList.add("focus-"+fi); });
 $("workbench").classList.add("focus-piano");
 wbApply();
+exRender();
 </script>
 </body>
 </html>
